@@ -1,34 +1,34 @@
 # Loon plugins
 
-ÌÚÑ¶ĞÂÎÅÈ¥¹ã¸æÔöÇ¿°æ£¨ĞŞ¸´Ô­ `app2smile/qqnews.plugin` ²»Æ¥Åä `/gw/page/v4/event_detail`£©¡£
+è…¾è®¯æ–°é—»å»å¹¿å‘Šå¢å¼ºç‰ˆï¼ˆä¿®å¤åŸ `app2smile/qqnews.plugin` ä¸åŒ¹é… `/gw/page/v4/event_detail`ï¼‰ã€‚
 
-## ÎÄ¼ş
+## æ–‡ä»¶
 
-| ÎÄ¼ş | ËµÃ÷ |
+| æ–‡ä»¶ | è¯´æ˜ |
 |------|------|
-| `qqnews-plus.plugin` | Loon ²å¼ş |
-| `qq-news-plus.js` | È¥¹ã¸æ½Å±¾ |
+| `qqnews-plus.plugin` | Loon æ’ä»¶ |
+| `qq-news-plus.js` | å»å¹¿å‘Šè„šæœ¬ |
 
-## Loon °²×°
+## Loon å®‰è£…
 
-²å¼ş URL£º
+æ’ä»¶ URLï¼š
 
 ```text
 https://raw.githubusercontent.com/liuxin7088-lang/plugin/main/qqnews-plus.plugin
 ```
 
-1. Loon ¡ú ²å¼ş ¡ú `+` ¡ú Õ³ÌùÉÏÃæ URL ¡ú °²×°  
-2. **¹Ø±Õ** Ô­À´µÄ `qqnews.plugin`£¬±ÜÃâË«½Å±¾³åÍ»  
-3. È·ÈÏ MitM ÒÑ¿ªÆô£¬²¢ĞÅÈÎ Loon Ö¤Êé  
-4. Ë¢ĞÅÏ¢Á÷ / ½ø×¨Ìâºó£¬½Å±¾ÈÕÖ¾Ó¦³öÏÖ `[qq-news-plus]`
+1. Loon â†’ æ’ä»¶ â†’ `+` â†’ ç²˜è´´ä¸Šé¢ URL â†’ å®‰è£…  
+2. **å…³é—­** åŸæ¥çš„ `qqnews.plugin`ï¼Œé¿å…åŒè„šæœ¬å†²çª  
+3. ç¡®è®¤ MitM å·²å¼€å¯ï¼Œå¹¶ä¿¡ä»» Loon è¯ä¹¦  
+4. åˆ·ä¿¡æ¯æµ / è¿›ä¸“é¢˜åï¼Œè„šæœ¬æ—¥å¿—åº”å‡ºç° `[qq-news-plus]`
 
-> ¿ªÆÁ¹ã¸æÈôÈÔÓĞ»º´æ£¬ĞèÒªÉ¾³ı App ºóÖØ×°¸üÎÈ¡£
+> å¼€å±å¹¿å‘Šè‹¥ä»æœ‰ç¼“å­˜ï¼Œéœ€è¦åˆ é™¤ App åé‡è£…æ›´ç¨³ã€‚
 
-## Ò²¿É·Åµ½ iCloud
+## ä¹Ÿå¯æ”¾åˆ° iCloud
 
-| ÎÄ¼ş | Â·¾¶ |
+| æ–‡ä»¶ | è·¯å¾„ |
 |------|------|
 | `qqnews-plus.plugin` | `iCloud/Loon/Plugins/` |
 | `qq-news-plus.js` | `iCloud/Loon/Script/` |
 
-È»ºóÔÚ Loon ²å¼şÀïÓÃÎÄ¼şÃû `qqnews-plus.plugin` °²×°¡£
+ç„¶ååœ¨ Loon æ’ä»¶é‡Œç”¨æ–‡ä»¶å `qqnews-plus.plugin` å®‰è£…ã€‚

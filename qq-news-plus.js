@@ -1,10 +1,10 @@
 /**
- * ÌÚÑ¶ĞÂÎÅÈ¥¹ã¸æ£¨ÔöÇ¿°æ£©
- * Õë¶Ô app2smile/qq-news.js£¨2022£©Ê§Ğ§ÎÊÌâ£º
- * - ĞÂ½Ó¿Ú /gw/page/v4/event_detail Ô­½Å±¾Æ¥Åä²»µ½
- * - ĞÅÏ¢Á÷³ı adList Íâ£¬»¹ÓĞ widget_type / ÌõÄ¿×Ö¶Î»ìÈëµÄ¹ã¸æ
+ * è…¾è®¯æ–°é—»å»å¹¿å‘Šï¼ˆå¢å¼ºç‰ˆï¼‰
+ * é’ˆå¯¹ app2smile/qq-news.jsï¼ˆ2022ï¼‰å¤±æ•ˆé—®é¢˜ï¼š
+ * - æ–°æ¥å£ /gw/page/v4/event_detail åŸè„šæœ¬åŒ¹é…ä¸åˆ°
+ * - ä¿¡æ¯æµé™¤ adList å¤–ï¼Œè¿˜æœ‰ widget_type / æ¡ç›®å­—æ®µæ··å…¥çš„å¹¿å‘Š
  *
- * ÊÊÓÃ£ºLoon / Surge / QX£¨http-response + requires-body£©
+ * é€‚ç”¨ï¼šLoon / Surge / QXï¼ˆhttp-response + requires-bodyï¼‰
  */
 
 const url = $request.url || "";
@@ -31,7 +31,7 @@ function run() {
     return;
   }
 
-  // µ¯´°£ºÖ±½ÓÇå¿Õ
+  // å¼¹çª—ï¼šç›´æ¥æ¸…ç©º
   if (url.includes("/v1/notification/pop_up")) {
     if (body.data) body.data = {};
     if (body.list) body.list = [];
@@ -40,7 +40,7 @@ function run() {
     return;
   }
 
-  // ¿ªÆÁ SSP
+  // å¼€å± SSP
   if (url.includes("news.ssp.qq.com/app")) {
     if (body.adList) body.adList = null;
     deepClean(body);
@@ -49,7 +49,7 @@ function run() {
     return;
   }
 
-  // gw/page/*£¨º¬ v4/event_detail¡¢channel_feed£©
+  // gw/page/*ï¼ˆå« v4/event_detailã€channel_feedï¼‰
   if (url.includes("/gw/page/")) {
     cleanGwPage(body);
     deepClean(body);
@@ -58,7 +58,7 @@ function run() {
     return;
   }
 
-  // ÁĞ±íÀà£ºÒªÎÅ¡¢±êÇ©Á÷¡¢ËÑË÷¡¢¼òÑ¶µÈ
+  // åˆ—è¡¨ç±»ï¼šè¦é—»ã€æ ‡ç­¾æµã€æœç´¢ã€ç®€è®¯ç­‰
   if (
     url.includes("getQQNewsUnreadList") ||
     url.includes("getTagFeedList") ||
@@ -79,7 +79,7 @@ function run() {
     return;
   }
 
-  // ¶µµ×£ºÈÔ³¢ÊÔÇåÀí
+  // å…œåº•ï¼šä»å°è¯•æ¸…ç†
   deepClean(body);
   if (body.adList != null) body.adList = null;
   console.log(`[qq-news-plus] fallback: ${shortPath(url)}`);
@@ -104,7 +104,7 @@ function cleanGwPage(body) {
     console.log(`[qq-news-plus] widget_list ${before} -> ${data.widget_list.length}`);
   }
 
-  // ²¿·ÖÒ³Ãæ¹ã¸æ¹ÒÔÚ module / modules / feed
+  // éƒ¨åˆ†é¡µé¢å¹¿å‘ŠæŒ‚åœ¨ module / modules / feed
   ["module_list", "modules", "feed_list", "list", "items", "newslist", "newsList"].forEach(
     (k) => {
       if (Array.isArray(data[k])) {
@@ -118,7 +118,7 @@ function isAdWidget(item) {
   if (!item || typeof item !== "object") return false;
   const t = String(item.widget_type || item.type || item.module_type || "").toLowerCase();
   if (!t) return false;
-  // Ô­½Å±¾Ö»È¥ ad_list£»ÕâÀïÀ©´óÆ¥Åä
+  // åŸè„šæœ¬åªå» ad_listï¼›è¿™é‡Œæ‰©å¤§åŒ¹é…
   if (
     t === "ad_list" ||
     t === "ad" ||
@@ -131,7 +131,7 @@ function isAdWidget(item) {
   ) {
     return true;
   }
-  // widget ÄÚÇ¶ÁĞ±íÔÙÂËÒ»²ã
+  // widget å†…åµŒåˆ—è¡¨å†æ»¤ä¸€å±‚
   if (item.data && Array.isArray(item.data.list)) {
     item.data.list = item.data.list.filter((x) => !isAdItem(x));
   }
@@ -144,7 +144,7 @@ function isAdWidget(item) {
 function isAdItem(item) {
   if (!item || typeof item !== "object") return false;
 
-  // Ã÷È·¹ã¸æ±ê¼Ç
+  // æ˜ç¡®å¹¿å‘Šæ ‡è®°
   if (
     item.is_ad === 1 ||
     item.is_ad === true ||
@@ -178,7 +178,7 @@ function isAdItem(item) {
   if (showType.includes("ad")) return true;
 
   const title = String(item.title || item.desc || "");
-  if (/¹ã¸æ|ÔŞÖú|ÍÆ¹ã|sponsor/i.test(title) && (item.is_ad != null || item.ad_info || item.adInfo)) {
+  if (/å¹¿å‘Š|èµåŠ©|æ¨å¹¿|sponsor/i.test(title) && (item.is_ad != null || item.ad_info || item.adInfo)) {
     return true;
   }
 
@@ -204,7 +204,7 @@ function cleanNewsArrays(obj) {
   for (const k of keys) {
     if (Array.isArray(obj[k])) {
       obj[k] = obj[k].filter((item) => !isAdItem(item));
-      // ¶ş¼¶
+      // äºŒçº§
       obj[k].forEach((item) => {
         if (item && typeof item === "object") cleanNewsArrays(item);
       });
@@ -229,7 +229,7 @@ function deepClean(node, depth) {
   }
   if (typeof node !== "object") return;
 
-  // ³£¼û¹ã¸æ×Ö¶ÎÖ±½Ó¸Éµô
+  // å¸¸è§å¹¿å‘Šå­—æ®µç›´æ¥å¹²æ‰
   [
     "adList",
     "ads",

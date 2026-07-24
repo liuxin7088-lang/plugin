@@ -1,11 +1,11 @@
-#!name=ÌÚÑ¶ĞÂÎÅÈ¥¹ã¸æ Plus
-#!desc=ĞŞ¸´Ô­ qqnews.plugin Æ¥Åä²»µ½ /gw/page/v4/event_detail£»Çë½ûÓÃÔ­²å¼şºóÊ¹ÓÃ±¾²å¼ş
+#!name=è…¾è®¯æ–°é—»å»å¹¿å‘Š Plus
+#!desc=ä¿®å¤åŸ qqnews.plugin åŒ¹é…ä¸åˆ° /gw/page/v4/event_detailï¼›è¯·ç¦ç”¨åŸæ’ä»¶åä½¿ç”¨æœ¬æ’ä»¶
 #!author=liuxin7088-lang
 #!homepage=https://github.com/liuxin7088-lang/plugin
 
-# °²×°£ºLoon ²å¼ş URL =
+# Install URL:
 # https://raw.githubusercontent.com/liuxin7088-lang/plugin/main/qqnews-plus.plugin
-# Çë¹Ø±ÕÔ­À´µÄ app2smile qqnews.plugin£¬±ÜÃâË«½Å±¾³åÍ»¡£
+# Disable the old app2smile qqnews.plugin to avoid conflicts.
 
 [Mitm]
 hostname = news.ssp.qq.com, r.inews.qq.com
@@ -28,4 +28,4 @@ DOMAIN, cloud.tgpa.qq.com, REJECT
 ^https?://i\.gtimg\.cn/ams-web/ reject
 
 [Script]
-http-response ^https:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|QQNewsListItems|TwentyFourHourNews)|pl_getSimpleNews|searchPage|news_feed\/hot_module_list|gw\/page\/|gw\/event\/list|v1\/notification\/pop_up)) script-path=https://raw.githubusercontent.com/liuxin7088-lang/plugin/main/qq-news-plus.js, requires-body=true, timeout=15, tag=ÌÚÑ¶ĞÂÎÅPlus
+http-response ^https:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|QQNewsListItems|TwentyFourHourNews)|pl_getSimpleNews|searchPage|news_feed\/hot_module_list|gw\/page\/|gw\/event\/list|v1\/notification\/pop_up)) script-path=https://raw.githubusercontent.com/liuxin7088-lang/plugin/main/qq-news-plus.js, requires-body=true, timeout=15, tag=è…¾è®¯æ–°é—»Plus
