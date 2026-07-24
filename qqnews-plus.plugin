@@ -1,13 +1,10 @@
 #!name=腾讯新闻去广告 Plus
-#!desc=修复原 qqnews.plugin 匹配不到 /gw/page/v4/event_detail；请禁用原插件后使用本插件
+#!desc=清理 adList/ad_info/adIcon(广告标签) + gw/page v3/v4
 #!author=liuxin7088-lang
 #!homepage=https://github.com/liuxin7088-lang/plugin
 
-# Install (jsDelivr, UTF-8):
-# https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.plugin
-# Also OK after CDN refresh:
-# https://raw.githubusercontent.com/liuxin7088-lang/plugin/main/qqnews-plus.plugin
-# Disable old app2smile qqnews.plugin first.
+# Install: https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.plugin
+# Disable old app2smile qqnews.plugin
 
 [Mitm]
 hostname = news.ssp.qq.com, r.inews.qq.com
@@ -21,6 +18,8 @@ DOMAIN, hc.tdm.qq.com, REJECT
 DOMAIN, api.dcl.qq.com, REJECT
 DOMAIN, bon.qq.com, REJECT
 DOMAIN, cloud.tgpa.qq.com, REJECT
+DOMAIN, v.gdt.qq.com, REJECT
+DOMAIN, c.ssp.qq.com, REJECT
 
 [Rewrite]
 ^https?://r\.inews\.qq\.com/(getSplash|getBannerAds|getFullScreenPic|adsBlacklist|getQQNewsRemoteConfig|getNewsRemoteConfig) reject
@@ -30,4 +29,4 @@ DOMAIN, cloud.tgpa.qq.com, REJECT
 ^https?://i\.gtimg\.cn/ams-web/ reject
 
 [Script]
-http-response ^https:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|QQNewsListItems|TwentyFourHourNews)|pl_getSimpleNews|searchPage|news_feed\/hot_module_list|gw\/page\/|gw\/event\/list|v1\/notification\/pop_up)) script-path=https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qq-news-plus.js, requires-body=true, timeout=15, tag=腾讯新闻去广告 Plus
+http-response ^https:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|QQNewsListItems|QQNewsLimitList|TwentyFourHourNews|QQNewsComment)|pl_getSimpleNews|searchPage|video\/related_info|news_feed\/hot_module_list|gw\/page\/|gw\/event\/list|v1\/notification\/pop_up)) script-path=https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qq-news-plus.js, requires-body=true, timeout=15, tag=腾讯新闻去广告 Plus
