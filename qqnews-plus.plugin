@@ -3,9 +3,11 @@
 #!author=liuxin7088-lang
 #!homepage=https://github.com/liuxin7088-lang/plugin
 
-# Install URL:
+# Install (jsDelivr, UTF-8):
+# https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.plugin
+# Also OK after CDN refresh:
 # https://raw.githubusercontent.com/liuxin7088-lang/plugin/main/qqnews-plus.plugin
-# Disable the old app2smile qqnews.plugin to avoid conflicts.
+# Disable old app2smile qqnews.plugin first.
 
 [Mitm]
 hostname = news.ssp.qq.com, r.inews.qq.com
@@ -28,4 +30,4 @@ DOMAIN, cloud.tgpa.qq.com, REJECT
 ^https?://i\.gtimg\.cn/ams-web/ reject
 
 [Script]
-http-response ^https:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|QQNewsListItems|TwentyFourHourNews)|pl_getSimpleNews|searchPage|news_feed\/hot_module_list|gw\/page\/|gw\/event\/list|v1\/notification\/pop_up)) script-path=https://raw.githubusercontent.com/liuxin7088-lang/plugin/main/qq-news-plus.js, requires-body=true, timeout=15, tag=腾讯新闻Plus
+http-response ^https:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|QQNewsListItems|TwentyFourHourNews)|pl_getSimpleNews|searchPage|news_feed\/hot_module_list|gw\/page\/|gw\/event\/list|v1\/notification\/pop_up)) script-path=https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qq-news-plus.js, requires-body=true, timeout=15, tag=腾讯新闻去广告 Plus
