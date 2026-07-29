@@ -1,0 +1,17 @@
+# 腾讯新闻去广告 Plus (Quantumult X)
+# 作者: liuxin7088-lang
+# 主页: https://github.com/liuxin7088-lang/plugin
+# 请关闭旧的 app2smile qqnews 重写，避免冲突
+# 安装: 量子终极 → 重写 → 引用 → 粘贴本链接
+
+# ===== URL 拦截 =====
+^https?://r\.inews\.qq\.com/(getSplash|getBannerAds|getFullScreenPic|adsBlacklist|getQQNewsRemoteConfig|getNewsRemoteConfig) url reject
+^https?://r\.inews\.qq\.com/v1/notification/pop_up url reject
+^https?://r\.inews\.qq\.com/v1/remote_config/launch_info url reject
+^https?://r\.inews\.qq\.com/api/v2/switchreport url reject
+^https?://i\.gtimg\.cn/ams-web/ url reject
+
+# ===== 脚本改写响应（列表/详情广告）=====
+^https:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|QQNewsListItems|QQNewsLimitList|TwentyFourHourNews|QQNewsComment)|pl_getSimpleNews|searchPage|video\/related_info|news_feed\/hot_module_list|gw\/page\/|gw\/event\/list|v1\/notification\/pop_up)) url script-response-body https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qq-news-plus.js
+
+hostname = news.ssp.qq.com, r.inews.qq.com, i.gtimg.cn

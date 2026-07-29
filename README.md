@@ -2,64 +2,68 @@
 
 修复旧版 `app2smile/qqnews` 匹配不到 `/gw/page/v4/event_detail` 的问题，并清理列表里的 `adList` / `ad_info` / `adIcon`（广告角标）。
 
-## Loon 安装（推荐 jsDelivr）
+## Loon
 
 ```
 https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.plugin
 ```
 
-## Surge 安装（推荐 jsDelivr）
+## Surge
 
 ```
 https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.sgmodule
 ```
 
-Surge：模块 → 安装新模块 → 粘贴链接。需开启 MitM，并信任证书。hostname：`news.ssp.qq.com`, `r.inews.qq.com`。
+## Quantumult X
+
+重写（必加）：
+
+```
+https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.snippet
+```
+
+分流（推荐，拦广告域名）：
+
+```
+https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.list
+```
+
+### QX 怎么加（新手）
+
+1. 打开 Quantumult X → 风车（右下角设置）
+2. **MitM**：生成证书 → 用 Safari 安装 → 系统设置里「证书信任设置」打开信任 → 回到 QX 打开 MitM 开关
+3. **重写**：打开「重写」总开关 → 「引用」→ 右上角加号 → 粘贴上面的 `.snippet` 链接 → 保存并启用
+4. **分流**：打开「分流」→ 「引用」→ 加号 → 粘贴 `.list` 链接 → 策略选 **reject** → 保存并启用
+5. 关掉旧的腾讯新闻去广告重写（如有）
+6. 清腾讯新闻缓存或重装后再看；脚本日志里应有 `[qq-news-plus]`
+
+> QX 对部分 App 的 HTTP/2 MitM 能力弱于 Loon；若脚本不生效，优先确认证书已信任、hostname 已包含。
 
 ## Script-Hub 转接头
 
-需先在客户端安装 [Script-Hub](https://github.com/Script-Hub-Org/Script-Hub) 模块/插件，再订阅下方链接。
+需先安装 [Script-Hub](https://github.com/Script-Hub-Org/Script-Hub)。
 
-### 以 Loon 插件为源
-
-- → Surge：
+- Loon → Surge：
 ```
 http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.plugin/_end_/qqnews-plus.sgmodule?type=loon-plugin&target=surge-module
 ```
 
-- → Shadowrocket：
+- Loon → QX：
 ```
 http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.plugin/_end_/qqnews-plus.conf?type=loon-plugin&target=qx-rewrite
 ```
 
-- → Stash：
-```
-http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.plugin/_end_/qqnews-plus.stoverride?type=loon-plugin&target=stash-overlay
-```
-
-### 以 Surge 模块为源
-
-- → Loon：
+- Surge → Loon：
 ```
 http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.sgmodule/_end_/qqnews-plus.plugin?type=surge-module&target=loon-plugin
 ```
 
-- → Stash：
-```
-http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qqnews-plus.sgmodule/_end_/qqnews-plus.stoverride?type=surge-module&target=stash-overlay
-```
-
-> 原生 Loon / Surge 文件请优先用上方 jsDelivr 直链；转接头适合其它客户端或临时转换。
-
-## 使用注意
-
-1. 关闭旧的 `qqnews.plugin` / 同类腾讯新闻去广告，避免冲突
-2. 开启 MitM 并信任证书
-3. 脚本日志应出现 `[qq-news-plus]`
-4. 清除腾讯新闻缓存或重装后再验证
+原生文件请优先用 jsDelivr 直链。
 
 ## 文件
 
 - `qqnews-plus.plugin` — Loon
 - `qqnews-plus.sgmodule` — Surge
+- `qqnews-plus.snippet` — Quantumult X 重写
+- `qqnews-plus.list` — Quantumult X 分流
 - `qq-news-plus.js` — 共用脚本

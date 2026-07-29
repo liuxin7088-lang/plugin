@@ -1,4 +1,6 @@
 *.plugin text eol=lf
 *.sgmodule text eol=lf
+*.snippet text eol=lf
+*.list text eol=lf
 *.js text eol=lf
 *.md text eol=lf

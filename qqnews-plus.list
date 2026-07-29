@@ -1,0 +1,12 @@
+# 腾讯新闻广告/追踪域名 (Quantumult X filter)
+# 引用到: 分流 → 引用 → 策略选 reject
+host, szmg.qq.com, reject
+host, api.unipay.qq.com, reject
+host, api.prize.qq.com, reject
+host, receiver.tdm.qq.com, reject
+host, hc.tdm.qq.com, reject
+host, api.dcl.qq.com, reject
+host, bon.qq.com, reject
+host, cloud.tgpa.qq.com, reject
+host, v.gdt.qq.com, reject
+host, c.ssp.qq.com, reject
