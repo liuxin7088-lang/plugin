@@ -1,0 +1,30 @@
+#!name=腾讯新闻去广告 Plus
+#!desc=清理 adList/ad_info/adIcon(广告标签) + gw/page v3/v4；请关闭旧版 qqnews 模块
+#!author=liuxin7088-lang
+#!category=去广告
+#!homepage=https://github.com/liuxin7088-lang/plugin
+
+[Rule]
+DOMAIN,szmg.qq.com,REJECT
+DOMAIN,api.unipay.qq.com,REJECT
+DOMAIN,api.prize.qq.com,REJECT
+DOMAIN,receiver.tdm.qq.com,REJECT
+DOMAIN,hc.tdm.qq.com,REJECT
+DOMAIN,api.dcl.qq.com,REJECT
+DOMAIN,bon.qq.com,REJECT
+DOMAIN,cloud.tgpa.qq.com,REJECT
+DOMAIN,v.gdt.qq.com,REJECT
+DOMAIN,c.ssp.qq.com,REJECT
+
+[URL Rewrite]
+^https?://r\.inews\.qq\.com/(getSplash|getBannerAds|getFullScreenPic|adsBlacklist|getQQNewsRemoteConfig|getNewsRemoteConfig) - reject
+^https?://r\.inews\.qq\.com/v1/notification/pop_up - reject
+^https?://r\.inews\.qq\.com/v1/remote_config/launch_info - reject
+^https?://r\.inews\.qq\.com/api/v2/switchreport - reject
+^https?://i\.gtimg\.cn/ams-web/ - reject
+
+[Script]
+腾讯新闻去广告 Plus = type=http-response, pattern=^https:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|QQNewsListItems|QQNewsLimitList|TwentyFourHourNews|QQNewsComment)|pl_getSimpleNews|searchPage|video\/related_info|news_feed\/hot_module_list|gw\/page\/|gw\/event\/list|v1\/notification\/pop_up)), script-path=https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qq-news-plus.js, requires-body=true, timeout=15
+
+[MITM]
+hostname = %APPEND% news.ssp.qq.com, r.inews.qq.com
