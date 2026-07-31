@@ -1,19 +1,20 @@
-# Twitter/X 补充规则（分析/统计/CDN/权威域名，基于 Netify 数据整理）
-# 本列表不带策略，节点请在订阅行用 force-policy= 指定，方便随时更换
-# 主页: https://github.com/liuxin7088-lang/plugin
-host, firebaselogging-pa.googleapis.com
-host, global.dev.cftls.t.co
-host-suffix, crashlyticsreports-pa.googleapis.com
-host-suffix, doubleclick-cn.net
-host-suffix, app-analytics-services.com
-host-suffix, twitter.co
-host-suffix, cms-twdigitalassets.com
-host-suffix, tellapart.com
-host-suffix, twimg.org
-host-suffix, twitter.biz
-host-suffix, twitter.jp
-host-suffix, twittercommunity.com
-host-suffix, twitterflightschool.com
-host-suffix, twitterstat.us
-host-suffix, twttr.net
-host-suffix, twvid.com
+# NAME: Twitter-Extra
+# AUTHOR: liuxin7088-lang
+# REPO: https://github.com/liuxin7088-lang/plugin
+# DESC: Twitter/X supplementary domains (analytics/crash-report/CDN/alias), policy overridden by force-policy in filter_remote reference line
+HOST,firebaselogging-pa.googleapis.com,Twitter-Extra
+HOST,global.dev.cftls.t.co,Twitter-Extra
+HOST-SUFFIX,crashlyticsreports-pa.googleapis.com,Twitter-Extra
+HOST-SUFFIX,doubleclick-cn.net,Twitter-Extra
+HOST-SUFFIX,app-analytics-services.com,Twitter-Extra
+HOST-SUFFIX,twitter.co,Twitter-Extra
+HOST-SUFFIX,cms-twdigitalassets.com,Twitter-Extra
+HOST-SUFFIX,tellapart.com,Twitter-Extra
+HOST-SUFFIX,twimg.org,Twitter-Extra
+HOST-SUFFIX,twitter.biz,Twitter-Extra
+HOST-SUFFIX,twitter.jp,Twitter-Extra
+HOST-SUFFIX,twittercommunity.com,Twitter-Extra
+HOST-SUFFIX,twitterflightschool.com,Twitter-Extra
+HOST-SUFFIX,twitterstat.us,Twitter-Extra
+HOST-SUFFIX,twttr.net,Twitter-Extra
+HOST-SUFFIX,twvid.com,Twitter-Extra
