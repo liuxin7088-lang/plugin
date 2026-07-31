@@ -1,0 +1,19 @@
+# Twitter/X 补充规则（分析/统计/CDN/权威域名，基于 Netify 数据整理）
+# 本列表不带策略，节点请在订阅行用 force-policy= 指定，方便随时更换
+# 主页: https://github.com/liuxin7088-lang/plugin
+host, firebaselogging-pa.googleapis.com
+host, global.dev.cftls.t.co
+host-suffix, crashlyticsreports-pa.googleapis.com
+host-suffix, doubleclick-cn.net
+host-suffix, app-analytics-services.com
+host-suffix, twitter.co
+host-suffix, cms-twdigitalassets.com
+host-suffix, tellapart.com
+host-suffix, twimg.org
+host-suffix, twitter.biz
+host-suffix, twitter.jp
+host-suffix, twittercommunity.com
+host-suffix, twitterflightschool.com
+host-suffix, twitterstat.us
+host-suffix, twttr.net
+host-suffix, twvid.com
