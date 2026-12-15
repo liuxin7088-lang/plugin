@@ -243,7 +243,7 @@ function cleanSimpleNews(body, stats) {
     body.closeCommentBanner = 1;
     stats.switches++;
   }
-  // Disable Yuanbao / AI floating assistant entry on article detail page
+  // Disable Yuanbao / AI floating assistant & AI podcast (人像播客) floating pill
   if (body.ai_switch !== false) {
     body.ai_switch = false;
     stats.switches++;
@@ -254,6 +254,10 @@ function cleanSimpleNews(body, stats) {
   }
   if (body.ai_first_question != null) {
     delete body.ai_first_question;
+    stats.switches++;
+  }
+  if (body.ai_bk_audio && typeof body.ai_bk_audio === "object") {
+    body.ai_bk_audio = { audio_switch: 0, audio_cover: "", audio_info: [] };
     stats.switches++;
   }
 }
@@ -491,6 +495,12 @@ function stripAdPayloadsAndSwitches(node, depth, stats) {
     if ((k === "adIcon" || k === "ad_icon" || k === "icon") && v === "\u5e7f\u544a") {
       node[k] = "";
       stats.fields++;
+      continue;
+    }
+
+    if (k === "ai_podcast_radio_list" && Array.isArray(v) && v.length > 0) {
+      node[k] = [];
+      stats.switches++;
       continue;
     }
 
