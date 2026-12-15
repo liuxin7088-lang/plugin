@@ -1,12 +1,42 @@
-# 腾讯新闻广告/追踪域名 (Quantumult X filter)
+# 腾讯新闻广告/追踪/HTTPDNS 分流规则 (Quantumult X)
+# 主页: https://github.com/liuxin7088-lang/plugin
 # 引用到: 分流 → 引用 → 策略选 reject
-host, szmg.qq.com, reject
-host, api.unipay.qq.com, reject
-host, api.prize.qq.com, reject
-host, receiver.tdm.qq.com, reject
-host, hc.tdm.qq.com, reject
-host, api.dcl.qq.com, reject
-host, bon.qq.com, reject
-host, cloud.tgpa.qq.com, reject
-host, v.gdt.qq.com, reject
-host, c.ssp.qq.com, reject
+
+# 1. 阻断腾讯/DNSPod HTTPDNS（迫使回退系统 DNS，确保分流与 MitM 生效）
+IP-CIDR,119.29.29.98/32,reject
+IP-CIDR,119.29.29.99/32,reject
+IP-CIDR,119.28.28.98/32,reject
+IP-CIDR,182.254.116.116/32,reject
+IP-CIDR,182.254.118.118/32,reject
+
+# 2. 广点通 GDT 全系（开屏/信息流广告下发、图片/视频封面素材 CDN、统计上报）
+HOST-SUFFIX,gdt.qq.com,reject
+HOST-SUFFIX,gdtimg.com,reject
+HOST,pgdt.gtimg.cn,reject
+HOST,pgdt.ugdtimg.com,reject
+HOST,sdk.e.qq.com,reject
+HOST,adsmind.ugdtimg.com,reject
+
+# 3. 腾讯 AMS 广告子域（精准拦截，避开 Unbreak 中的 fairplay/vd/vi/livew.l.qq.com）
+HOST,p.l.qq.com,reject
+HOST,us.l.qq.com,reject
+HOST,c.l.qq.com,reject
+HOST,t.l.qq.com,reject
+HOST,h.l.qq.com,reject
+HOST,b.l.qq.com,reject
+HOST,w.l.qq.com,reject
+HOST,livep.l.qq.com,reject
+HOST,lives.l.qq.com,reject
+HOST,livec.l.qq.com,reject
+HOST,splashqqlive.gtimg.com,reject
+
+# 4. 腾讯新闻原广告/遥测域名
+HOST,c.ssp.qq.com,reject
+HOST,szmg.qq.com,reject
+HOST,api.unipay.qq.com,reject
+HOST,api.prize.qq.com,reject
+HOST,receiver.tdm.qq.com,reject
+HOST,hc.tdm.qq.com,reject
+HOST,api.dcl.qq.com,reject
+HOST,bon.qq.com,reject
+HOST,cloud.tgpa.qq.com,reject
