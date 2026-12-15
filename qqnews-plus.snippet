@@ -13,6 +13,6 @@
 ^https?:\/\/i\.gtimg\.cn\/ams-web\/ url reject
 
 # ===== 脚本改写响应（开屏/列表/详情页广告与白框占位/元宝浮窗清理）=====
-^https?:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|QQNewsListItems|QQNewsLimitList|TwentyFourHourNews|QQNewsComment|SubNewsChlidInterest|UserExpConfs)|i\/getONSDict|pl_getSimpleNews|searchPage|searchHome|video\/(related_info|.*feed|.*list)|news_feed\/|gw\/page\/|gw\/event\/)) url script-response-body https://cdn.jsdelivr.net/gh/liuxin7088-lang/plugin@main/qq-news-plus.js
+^https?:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|QQNewsListItems|QQNewsLimitList|TwentyFourHourNews|QQNewsComment|SubNewsChlidInterest|UserExpConfs)|i\/getONSDict|pl_getSimpleNews|searchPage|searchHome|video\/(related_info|.*feed|.*list)|news_feed\/|gw\/page\/|gw\/event\/)) url script-response-body https://raw.githubusercontent.com/liuxin7088-lang/plugin/main/qq-news-plus.js
 
 hostname = news.ssp.qq.com, r.inews.qq.com, i.gtimg.cn
