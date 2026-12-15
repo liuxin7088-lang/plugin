@@ -15,9 +15,20 @@ HOST-SUFFIX,gdtimg.com,reject
 HOST,pgdt.gtimg.cn,reject
 HOST,pgdt.ugdtimg.com,reject
 HOST,sdk.e.qq.com,reject
+HOST,sdkreport.e.qq.com,reject
 HOST,adsmind.ugdtimg.com,reject
+HOST,ads.privacy.qq.com,reject
 
-# 3. 腾讯 AMS 广告子域（精准拦截，避开 Unbreak 中的 fairplay/vd/vi/livew.l.qq.com）
+# 3. 腾讯 SSP 广告/游戏浮窗/上报子域（保留 news.ssp.qq.com 走脚本返回空 JSON）
+HOST,c.ssp.qq.com,reject
+HOST,p.ssp.qq.com,reject
+HOST,op.ssp.qq.com,reject
+HOST,n.ssp.qq.com,reject
+HOST,k.ssp.qq.com,reject
+HOST,h5.ssp.qq.com,reject
+HOST,fe.ssp.qq.com,reject
+
+# 4. 腾讯 AMS 广告子域（精准拦截，避开 Unbreak 中的 fairplay/vd/vi/livew.l.qq.com）
 HOST,p.l.qq.com,reject
 HOST,us.l.qq.com,reject
 HOST,c.l.qq.com,reject
@@ -30,8 +41,10 @@ HOST,lives.l.qq.com,reject
 HOST,livec.l.qq.com,reject
 HOST,splashqqlive.gtimg.com,reject
 
-# 4. 腾讯新闻原广告/遥测域名
-HOST,c.ssp.qq.com,reject
+# 5. 第三方广告监测与腾讯遥测追踪域名
+HOST-SUFFIX,miaozhen.com,reject
+HOST,h.trace.qq.com,reject
+HOST,rmonitor.qq.com,reject
 HOST,szmg.qq.com,reject
 HOST,api.unipay.qq.com,reject
 HOST,api.prize.qq.com,reject

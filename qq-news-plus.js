@@ -1,17 +1,17 @@
 /**
- * QQNews adblock plus v2 (Loon / Surge / Quantumult X)
- * Upgrades over v1:
- * 1. Prune entire ad cards from feed/list arrays instead of only blanking adIcon text.
- * 2. Catch feed video ads sharing omexts.tc.qq.com by matching GDT/AMS URL markers
- *    (pgdt.gtimg.cn, adsmind.gdtimg.com, vr.gdt.qq.com, rpt.gdt.qq.com, p.l.qq.com, etc.)
- *    while preserving normal news items and container nodes.
- * 3. Safely preserve JSON shape when clearing stringified ad payloads ("[]" / "{}").
+ * QQNews adblock plus v3 (Quantumult X / Loon / Surge)
+ * Capture-verified enhancements:
+ * 1. Prune entire ad cards from feed/list arrays using explicit markers + GDT/AMS URL fingerprints.
+ * 2. Force detail-page ad kill switches (safe_cntl.close_all_ad=1, closeAllAd=1, closeCommentBanner=1)
+ *    to prevent blank white ad placeholder boxes in article detail pages.
+ * 3. Disable Yuanbao / AI floating widget & popups across pl_getSimpleNews, getUserExpConfs,
+ *    i/getONSDict, and list items without breaking normal news content or audio playback.
  */
 
 const url = ($request && $request.url) || "";
 
 const AD_DOMAIN_RE =
-  /(?:pgdt\.gtimg\.cn|pgdt\.ugdtimg\.com|adsmind\.u?gdtimg\.com|(?:vr|rpt|mi|v|c2|ii|q\.i)\.gdt\.qq\.com|(?:p|us|livep|lives|livec)\.l\.qq\.com|sdk\.e\.qq\.com)/i;
+  /(?:pgdt\.gtimg\.cn|pgdt\.ugdtimg\.com|adsmind\.u?gdtimg\.com|(?:vr|rpt|mi|v|c2|ii|q\.i)\.gdt\.qq\.com|(?:p|us|livep|lives|livec)\.l\.qq\.com|(?:p|op|n|k|h5|fe)\.ssp\.qq\.com|sdk\.e\.qq\.com|sdkreport\.e\.qq\.com|miaozhen\.com)/i;
 
 const AD_FIELD_KEYS = new Set([
   "adlist",
@@ -34,6 +34,7 @@ const AD_FIELD_KEYS = new Set([
 
 const CONTAINER_ARRAY_KEYS = new Set([
   "newslist",
+  "news_list",
   "idlist",
   "widget_list",
   "item_list",
@@ -43,6 +44,8 @@ const CONTAINER_ARRAY_KEYS = new Set([
   "feeds",
   "cards",
   "comments",
+  "cmt_list",
+  "hotlist",
   "video_list",
   "channel_list",
   "tabs",
@@ -52,6 +55,7 @@ const CONTAINER_ARRAY_KEYS = new Set([
   "sub_list",
   "child_list",
   "content_list",
+  "default",
 ]);
 
 const NON_CONTAINER_ARRAY_KEYS = new Set([
@@ -74,6 +78,14 @@ const NON_CONTAINER_ARRAY_KEYS = new Set([
   "click_urls",
   "impression_urls",
 ]);
+
+const EXP_DISABLE_KEYS = [
+  "ai_question_switch",
+  "is_show_ai_comment_summary",
+  "gameAdSwitch",
+  "extendItems_under_ad",
+  "tl_hot_popup",
+];
 
 if (!$response || $response.body == null || $response.body === "") {
   $done({});
@@ -107,16 +119,42 @@ function run() {
     return;
   }
 
-  const stats = { items: 0, fields: 0 };
+  const stats = { items: 0, fields: 0, switches: 0 };
 
-  // 1. Prune ad widgets and leaf ad cards from arrays before stripping residual fields
+  if (url.includes("/getUserExpConfs")) {
+    cleanUserExpConfs(body, stats);
+    if (stats.switches > 0) finish(body, "exp switches=" + stats.switches);
+    else $done({});
+    return;
+  }
+
+  if (url.includes("/i/getONSDict")) {
+    cleanONSDict(body, stats);
+    if (stats.switches > 0) finish(body, "ons switches=" + stats.switches);
+    else $done({});
+    return;
+  }
+
+  if (url.includes("/pl_getSimpleNews")) {
+    cleanSimpleNews(body, stats);
+  }
+
+  // 1. Prune ad widgets and leaf ad cards from arrays
   pruneArrays(body, 0, stats);
 
-  // 2. Strip remaining ad payload fields (e.g. top-level adList, config.ad_info, splash)
-  stripAdPayloads(body, 0, stats);
+  // 2. Strip remaining ad payloads & enforce ad/AI float kill switches
+  stripAdPayloadsAndSwitches(body, 0, stats);
 
-  if (stats.items > 0 || stats.fields > 0 || url.includes("news.ssp.qq.com/app")) {
-    finish(body, "items=" + stats.items + " fields=" + stats.fields);
+  if (
+    stats.items > 0 ||
+    stats.fields > 0 ||
+    stats.switches > 0 ||
+    url.includes("news.ssp.qq.com/app")
+  ) {
+    finish(
+      body,
+      "items=" + stats.items + " fields=" + stats.fields + " switches=" + stats.switches
+    );
   } else {
     $done({});
   }
@@ -135,14 +173,98 @@ function shortPath(u) {
   }
 }
 
+function cleanUserExpConfs(body, stats) {
+  const patchMap = (map) => {
+    if (!map || typeof map !== "object" || Array.isArray(map)) return;
+    for (let i = 0; i < EXP_DISABLE_KEYS.length; i++) {
+      const k = EXP_DISABLE_KEYS[i];
+      if (k in map && map[k] !== "0" && map[k] !== 0 && map[k] !== false) {
+        map[k] = typeof map[k] === "number" ? 0 : typeof map[k] === "boolean" ? false : "0";
+        stats.switches++;
+      }
+    }
+  };
+  patchMap(body.expdata);
+  patchMap(body.remoteExpData);
+  if (Array.isArray(body.exp_confs)) {
+    for (let i = 0; i < body.exp_confs.length; i++) {
+      if (body.exp_confs[i] && typeof body.exp_confs[i] === "object") {
+        patchMap(body.exp_confs[i].conf);
+      }
+    }
+  }
+}
+
+function cleanONSDict(body, stats) {
+  const data = body && body.data;
+  if (!data || typeof data !== "object") return;
+
+  const clearListKeys = [
+    "wuwei_ww_app_hot_popup_config",
+    "wuwei_ww_video_floating_layer",
+    "wuwei_ww_video_app_layer",
+  ];
+  for (let i = 0; i < clearListKeys.length; i++) {
+    const entry = data[clearListKeys[i]];
+    if (entry && Array.isArray(entry.data) && entry.data.length > 0) {
+      entry.data = [];
+      stats.switches++;
+    }
+  }
+
+  const mem = data.wuwei_ww_app_memory_config;
+  if (mem && Array.isArray(mem.data)) {
+    for (let i = 0; i < mem.data.length; i++) {
+      if (mem.data[i] && mem.data[i].key === "splash_showtime" && mem.data[i].value !== "0") {
+        mem.data[i].value = "0";
+        stats.switches++;
+      }
+    }
+  }
+}
+
+function cleanSimpleNews(body, stats) {
+  if (!body || typeof body !== "object") return;
+  // Force official detail-page ad off switch to prevent blank white ad boxes
+  if (body.safe_cntl && typeof body.safe_cntl === "object") {
+    if (body.safe_cntl.close_all_ad !== 1) {
+      body.safe_cntl.close_all_ad = 1;
+      stats.switches++;
+    }
+  } else {
+    body.safe_cntl = { close_all_ad: 1 };
+    stats.switches++;
+  }
+  if (body.closeAllAd !== 1) {
+    body.closeAllAd = 1;
+    stats.switches++;
+  }
+  if (body.closeCommentBanner !== 1) {
+    body.closeCommentBanner = 1;
+    stats.switches++;
+  }
+  // Disable Yuanbao / AI floating assistant entry on article detail page
+  if (body.ai_switch !== false) {
+    body.ai_switch = false;
+    stats.switches++;
+  }
+  if (body.ai_feedback_switch !== false) {
+    body.ai_feedback_switch = false;
+    stats.switches++;
+  }
+  if (body.ai_first_question != null) {
+    delete body.ai_first_question;
+    stats.switches++;
+  }
+}
+
 function looksLikeItemList(k, v) {
   if (!Array.isArray(v) || v.length === 0) return false;
   const lk = k.toLowerCase();
   if (AD_FIELD_KEYS.has(lk) || NON_CONTAINER_ARRAY_KEYS.has(lk)) return false;
   if (CONTAINER_ARRAY_KEYS.has(lk)) return true;
   if (v.length >= 2 && v[0] && typeof v[0] === "object" && !Array.isArray(v[0])) {
-    const firstKeys = Object.keys(v[0]);
-    if (firstKeys.length >= 4) return true;
+    if (Object.keys(v[0]).length >= 4) return true;
   }
   return false;
 }
@@ -162,6 +284,9 @@ function isContainerObject(obj) {
   if (hasContentListChild(obj)) return true;
   if (obj.data && typeof obj.data === "object" && !Array.isArray(obj.data)) {
     if (hasContentListChild(obj.data)) return true;
+  }
+  if (obj.newsModule && typeof obj.newsModule === "object" && !Array.isArray(obj.newsModule)) {
+    if (hasContentListChild(obj.newsModule)) return true;
   }
   return false;
 }
@@ -325,14 +450,28 @@ function emptyLike(v) {
   return null;
 }
 
-function stripAdPayloads(node, depth, stats) {
+function stripAdPayloadsAndSwitches(node, depth, stats) {
   if (!node || typeof node !== "object" || depth > 10) return;
 
   if (Array.isArray(node)) {
     for (let i = 0; i < node.length; i++) {
-      stripAdPayloads(node[i], depth + 1, stats);
+      stripAdPayloadsAndSwitches(node[i], depth + 1, stats);
     }
     return;
+  }
+
+  // Enforce closeAllAd & disable AI float switch on article cards
+  if ("articletype" in node) {
+    if (node.closeAllAd !== 1) {
+      node.closeAllAd = 1;
+      stats.switches++;
+    }
+    if (node.switch_control && typeof node.switch_control === "object") {
+      if (node.switch_control.ai_switch !== 0) {
+        node.switch_control.ai_switch = 0;
+        stats.switches++;
+      }
+    }
   }
 
   const keys = Object.keys(node);
@@ -355,8 +494,13 @@ function stripAdPayloads(node, depth, stats) {
       continue;
     }
 
+    if (k === "safe_cntl" && v && typeof v === "object" && v.close_all_ad === 0) {
+      v.close_all_ad = 1;
+      stats.switches++;
+    }
+
     if (v && typeof v === "object") {
-      stripAdPayloads(v, depth + 1, stats);
+      stripAdPayloadsAndSwitches(v, depth + 1, stats);
     }
   }
 }
